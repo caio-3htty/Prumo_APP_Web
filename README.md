@@ -1,6 +1,14 @@
-# Promo App Web
+# PRUMO — Plataforma de Gestão de Obras
 
-Aplicacao web principal do Prumo (Vite + React + Supabase).
+Aplicação web para centralizar a gestão de obras e o acompanhamento de materiais, pedidos, recebimentos e estoque. O PRUMO organiza a operação por obra e por perfil de usuário, com autenticação e regras de acesso no Supabase.
+
+## Funcionalidades
+- Cadastro e acompanhamento de obras, com dashboards por obra.
+- Gestão de pedidos, recebimento, estoque, materiais e fornecedores.
+- Gestão de usuários e permissões por perfil e por obra (RBAC e RLS).
+
+## Arquitetura
+A interface é construída em React e TypeScript com Vite. O Supabase fornece autenticação e persistência de dados, com políticas de segurança em nível de linha. O projeto utiliza React Query para consultas e React Router para navegação.
 
 ## Stack
 - Vite + React + TypeScript
@@ -12,14 +20,14 @@ Aplicacao web principal do Prumo (Vite + React + Supabase).
 - Node.js 20+
 - npm 10+
 
-## Rodar local
+## Executar localmente
 ```bash
 npm install
 cp .env.example .env
 npm run dev
 ```
 
-## Variaveis de ambiente
+## Variáveis de ambiente
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_PUBLISHABLE_KEY`
 
@@ -32,42 +40,42 @@ npm run bundle:report
 npm run bundle:check
 ```
 
-## Code Hygiene
+## Qualidade de código
 ```bash
 npm run cleanup:analyze
 npm run cleanup:verify
 ```
 
-## Performance Budget
+## Orçamento de desempenho
 - Baseline inicial: `docs/performance/bundle-baseline.json`
-- Orcamento vigente: `docs/performance/bundle-budget.json`
-- Relatorio do build: `dist/bundle-report.json` e `dist/bundle-report.txt`
+- Orçamento vigente: `docs/performance/bundle-budget.json`
+- Relatório do build: `dist/bundle-report.json` e `dist/bundle-report.txt`
 
-No CI, o workflow `web-ci` falha quando o budget e excedido.
+No CI, o workflow `web-ci` falha quando o limite de desempenho é excedido.
 
-Atualizacao de base do browserslist:
+Atualização da base do browserslist:
 ```bash
 npm run browserslist:update
 ```
 
 ## Deploy (Vercel)
-Este repositorio inclui workflow de deploy para Vercel.
+Este repositório inclui workflow de deploy para Vercel.
 
-Secrets necessarios no GitHub:
+Secrets necessários no GitHub:
 - `VERCEL_TOKEN`
 - `VERCEL_ORG_ID`
 - `VERCEL_PROJECT_ID`
 
 Fluxo:
-- Push em `main`: deploy de producao.
-- Pull Request: build de validacao (sem deploy automatico).
+- Push em `main`: deploy de produção.
+- Pull Request: build de validação (sem deploy automático).
 
 ## Checklist de release web
 1. `npm run lint`, `npm run test`, `npm run build` e `npm run bundle:check` verdes.
-2. Sem warnings criticos no build.
-3. Rotas principais carregando e rotas lazy funcionando sem regressao de guardas.
-4. Variaveis de ambiente validadas no provedor de deploy.
-5. Rollback pronto via redeploy da ultima release estavel.
+2. Sem avisos críticos no build.
+3. Rotas principais carregando e rotas lazy funcionando sem regressão nas regras de acesso.
+4. Variáveis de ambiente validadas no provedor de deploy.
+5. Rollback pronto via redeploy da última release estável.
 
 ## Rotas principais
 - `/obras`
